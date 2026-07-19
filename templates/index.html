@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Disease Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>🌿 Crop Disease Prediction System</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <br><br>
+        <button type="submit">Predict Disease</button>
+    </form>
+
+    {% if result %}
+    <img src="{{url_for('static', filename='temp.jpg')}}" width="250">
+        <h2>Prediction Result:</h2>
+        <h3>{{ result }}</h3>
+        <p><strong>Confidence:</strong> {{ confidence }}%</p>
+        <hr>
+
+<h3>📝 Disease Description</h3>
+<p>{{ description }}</p>
+
+<h3>💊 Treatment</h3>
+<p>{{ treatment }}</p>
+
+<h3>🛡️ Prevention</h3>
+<p>{{ prevention }}</p>
+    {% endif %}
+
+</body>
+</html>
